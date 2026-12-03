@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>X Player Card 8秒検証</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../copy.js" defer></script>
+  <script src="../player.js" defer></script>
+</head>
+<body class="player">
+<iframe id="youtube" data-pattern="d" data-mode="full"
+  title="X Player Card 8秒検証 — YouTube" src="https://www.youtube.com/embed/db-dCtoZzHo?playsinline=1&amp;enablejsapi=1&amp;origin=https%3A%2F%2Frukawa903.github.io&amp;autoplay=0"
+  width="640" height="360" referrerpolicy="strict-origin-when-cross-origin"
+  allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+<footer>
+  <section aria-labelledby="diagnostics-title">
+    <h1 id="diagnostics-title">Dの再生診断</h1>
+  <p>自動再生の試行は初期状態でオフです。Xで試すときは、自分の自動再生設定が現在の回線で許可されていることを確認してください。</p>
+  <label class="consent" hidden><input id="autoplay-consent" type="checkbox"> このページでミュート自動再生を一度試す</label>
+  <p>チェック後、上にスクロールしてプレイヤーを表示してください。</p>
+    <p id="status" role="status">再生するには公式プレイヤーの再生ボタンを使用してください。</p>
+    <p>可視率はiframeの幾何学的な交差です。実際の一時的な遮蔽やXの設定は取得できません。</p>
+    <div class="actions">
+      <button type="button" data-copy="diagnostics" hidden>診断をコピー</button>
+      <button type="button" id="refresh-diagnostics" hidden>状態を更新</button>
+    </div>
+    <label for="diagnostics">診断ログ</label>
+    <textarea id="diagnostics" readonly rows="12">診断スクリプトの開始待ち</textarea>
+    <p class="copy-status" data-copy-status="diagnostics" role="status"></p>
+  </section>
+  <a href="https://www.youtube.com/watch?v=db-dCtoZzHo" target="_blank" rel="noopener">YouTubeで開く</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>YouTube × X Player Card 検証ツール</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./copy.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>YouTube × X Player Card 検証ツール</h1>
+  <p>Ver.0.2 · X Player Card 8秒検証</p>
+  <p>各公開URLを一つずつXの通常投稿で比較します。C・Dを試すときは、プレイヤーページで試行を許可してください。</p>
+  <div class="patterns">
+    <article>
+      <h2>A　YouTube公式プレイヤーを直接指定</h2>
+      <p>自サイトの中間ページを挟まない場合の再生を確認します。</p>
+      <p>公開URL <a href="./a.html">https://rukawa903.github.io/youtube-x-player-card/a.html</a></p>
+<div class="actions">
+  <button type="button" data-copy="url-a" hidden>URLをコピー</button>
+  <a href="https://www.youtube.com/embed/db-dCtoZzHo?playsinline=1">プレイヤーページを開く</a>
+  <a href="https://cards-dev.x.com/validator" target="_blank" rel="noopener">Card Validatorを開く</a>
+</div>
+<input class="copy-field" id="url-a" aria-label="Aの公開URL" value="https://rukawa903.github.io/youtube-x-player-card/a.html" readonly hidden>
+<p class="copy-status" data-copy-status="url-a" role="status"></p>
+      <dl>
+        <dt>想定結果</dt><dd>Player Card。再生方法と遷移先はXが決定します。</dd>
+        <dt>確認項目</dt><dd>手動再生、外部遷移、YouTubeのエラー表示</dd>
+      </dl>
+    </article>
+    <article>
+      <h2>B　自作ページで通常の埋め込み</h2>
+      <p>標準のYouTube iframeを手動再生します。</p>
+      <p>公開URL <a href="./b.html">https://rukawa903.github.io/youtube-x-player-card/b.html</a></p>
+<div class="actions">
+  <button type="button" data-copy="url-b" hidden>URLをコピー</button>
+  <a href="./embed/b.html">プレイヤーページを開く</a>
+  <a href="https://cards-dev.x.com/validator" target="_blank" rel="noopener">Card Validatorを開く</a>
+</div>
+<input class="copy-field" id="url-b" aria-label="Bの公開URL" value="https://rukawa903.github.io/youtube-x-player-card/b.html" readonly hidden>
+<p class="copy-status" data-copy-status="url-b" role="status"></p>
+      <dl>
+        <dt>想定結果</dt><dd>Player Card。プレイヤーでの再生操作が必要です。</dd>
+        <dt>確認項目</dt><dd>手動再生、iframeの多重埋め込み、遷移先</dd>
+      </dl>
+    </article>
+    <article>
+      <h2>C　ミュート自動再生（半分超）</h2>
+      <p>許可後、プレイヤーの可視面積が50%を超えた時点で、公式APIから試行します。</p>
+      <p>公開URL <a href="./c.html">https://rukawa903.github.io/youtube-x-player-card/c.html</a></p>
+<div class="actions">
+  <button type="button" data-copy="url-c" hidden>URLをコピー</button>
+  <a href="./embed/c.html">プレイヤーページを開く</a>
+  <a href="https://cards-dev.x.com/validator" target="_blank" rel="noopener">Card Validatorを開く</a>
+</div>
+<input class="copy-field" id="url-c" aria-label="Cの公開URL" value="https://rukawa903.github.io/youtube-x-player-card/c.html" readonly hidden>
+<p class="copy-status" data-copy-status="url-c" role="status"></p>
+      <dl>
+        <dt>想定結果</dt><dd>Player Card。条件を満たすとミュート再生を一度だけ要求します。</dd>
+        <dt>確認項目</dt><dd>可視率、ミュート、再生開始時刻、onAutoplayBlocked</dd>
+      </dl>
+    </article>
+    <article>
+      <h2>D　ミュート自動再生（全体表示）</h2>
+      <p>Cと同じAPIで、プレイヤー全体が見えるまで待ちます。</p>
+      <p>公開URL <a href="./d.html">https://rukawa903.github.io/youtube-x-player-card/d.html</a></p>
+<div class="actions">
+  <button type="button" data-copy="url-d" hidden>URLをコピー</button>
+  <a href="./embed/d.html">プレイヤーページを開く</a>
+  <a href="https://cards-dev.x.com/validator" target="_blank" rel="noopener">Card Validatorを開く</a>
+</div>
+<input class="copy-field" id="url-d" aria-label="Dの公開URL" value="https://rukawa903.github.io/youtube-x-player-card/d.html" readonly hidden>
+<p class="copy-status" data-copy-status="url-d" role="status"></p>
+      <dl>
+        <dt>想定結果</dt><dd>Player Card。部分表示中は待機し、全体表示で一度だけ要求します。</dd>
+        <dt>確認項目</dt><dd>Cとの開始条件の差、スクロール、親iframeによるクリップ</dd>
+      </dl>
+    </article>
+    <article>
+      <h2>E　自動再生オフの対照群</h2>
+      <p>C・Dと同じ公式APIで診断しながら、手動で再生します。</p>
+      <p>公開URL <a href="./e.html">https://rukawa903.github.io/youtube-x-player-card/e.html</a></p>
+<div class="actions">
+  <button type="button" data-copy="url-e" hidden>URLをコピー</button>
+  <a href="./embed/e.html">プレイヤーページを開く</a>
+  <a href="https://cards-dev.x.com/validator" target="_blank" rel="noopener">Card Validatorを開く</a>
+</div>
+<input class="copy-field" id="url-e" aria-label="Eの公開URL" value="https://rukawa903.github.io/youtube-x-player-card/e.html" readonly hidden>
+<p class="copy-status" data-copy-status="url-e" role="status"></p>
+      <dl>
+        <dt>想定結果</dt><dd>Player Card。公式プレイヤーを操作するまで再生を開始しません。</dd>
+        <dt>確認項目</dt><dd>待機状態、手動再生開始、C・Dとの差</dd>
+      </dl>
+    </article>
+    <article>
+      <h2>F　画像カードの対照群</h2>
+      <p>同じ動画の情報を、Summary Large Image Cardで共有します。</p>
+      <p>公開URL <a href="./f.html">https://rukawa903.github.io/youtube-x-player-card/f.html</a></p>
+<div class="actions">
+  <button type="button" data-copy="url-f" hidden>URLをコピー</button>
+  <a href="./embed/e.html">比較用の手動プレイヤーを開く</a>
+  <a href="https://cards-dev.x.com/validator" target="_blank" rel="noopener">Card Validatorを開く</a>
+</div>
+<input class="copy-field" id="url-f" aria-label="Fの公開URL" value="https://rukawa903.github.io/youtube-x-player-card/f.html" readonly hidden>
+<p class="copy-status" data-copy-status="url-f" role="status"></p>
+      <dl>
+        <dt>想定結果</dt><dd>画像リンク。リンク先から E の手動プレイヤーを開けます。</dd>
+        <dt>確認項目</dt><dd>カード種別、リンク先、投稿内プレイヤーの有無</dd>
+      </dl>
+    </article>
+  </div>
+</main>
+</body>
+</html>
