@@ -1,0 +1,30 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.player iframe {
+  display: block;
+  width: 100%;
+  min-width: 200px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 200px;
+  border: 0;
+}
+
+.player footer {
+  padding: 0.5rem 1rem;
+}

@@ -1,0 +1,9 @@
+{
+  "baseUrl": "https://YOUR-ACCOUNT.github.io/YOUR-REPOSITORY/",
+  "videoId": "",
+  "durationSeconds": 8,
+  "title": "X Player Card 8秒検証",
+  "description": "動く図形と経過秒数で再生を確認する8秒の無音動画。",
+  "imageUrl": "https://YOUR-ACCOUNT.github.io/YOUR-REPOSITORY/card.png",
+  "twitterSite": ""
+}
